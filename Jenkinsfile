@@ -1,5 +1,3 @@
-
-
 pipeline {
     agent any
 
@@ -25,6 +23,20 @@ pipeline {
                         withEnv(['SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/test_db?createDatabaseIfNotExist=true&sslMode=DISABLED&allowPublicKeyRetrieval=true']) {
                             sh 'mvn test'
                         }
+                    }
+                }
+            }
+        }
+
+        stage('Code Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    dir('backend') {
+                        sh '''
+                            mvn sonar:sonar \
+                            -Dsonar.projectKey=AppGestionDesProjets \
+                            -Dsonar.projectName=AppGestionDesProjets
+                        '''
                     }
                 }
             }
