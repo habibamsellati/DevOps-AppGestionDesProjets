@@ -1,12 +1,12 @@
 
+
 pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Alaa-Rami/DevOps-AppGestionDesProjets'
+                checkout scm
             }
         }
 
